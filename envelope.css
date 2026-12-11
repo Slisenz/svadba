@@ -1,0 +1,135 @@
+@font-face {
+  font-family: "Seal Calligraphy";
+  src: url("GreatVibes-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html:has(#envelope-intro[open]) { overflow: hidden; }
+
+.envelope-return {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--rust);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+.envelope-return span { font-size: 1.15rem; }
+.envelope-return:hover { background: #e9d5c3; }
+@media(max-width:690px) {
+  .top { gap: 8px; }
+  .envelope-return { padding: 4px 8px; font-size: .76rem; }
+}
+@media(max-width:350px) {
+  .top { padding-inline: 12px; }
+}
+
+#envelope-intro {
+  --envelope-paper: url("embossed-envelope-portrait.jpg");
+  --flap-edge: 39%;
+  --flap-point: 61%;
+  --seal-y: 57%;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(#c3a383, #eddbbf 56%, #e7d6c1);
+  perspective: 1100px;
+}
+#envelope-intro::before,
+#envelope-intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e7d6c1 var(--envelope-paper) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+#envelope-intro::before {
+  clip-path: polygon(0 var(--flap-edge), 50% var(--flap-point), 100% var(--flap-edge), 100% 100%, 0 100%);
+}
+#envelope-intro::after {
+  clip-path: polygon(0 0, 100% 0, 100% var(--flap-edge), 50% var(--flap-point), 0 var(--flap-edge));
+  transform-origin: top center;
+  transition: transform 1.90s .20s cubic-bezier(.42,0,.36,1);
+}
+#envelope-intro.is-leaving { animation: envelope-reveal 2.80s ease-in-out both; }
+#envelope-intro.is-leaving::after { transform: rotateX(-145deg); }
+#envelope-intro::backdrop { background: transparent; }
+
+@keyframes envelope-reveal {
+  0%, 64% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.envelope-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.envelope-open:focus-visible { outline: none; }
+.envelope-open:focus-visible .envelope-caption { text-decoration: underline; text-underline-offset: .35em; }
+.is-leaving .envelope-open { animation: envelope-controls-fade .65s ease-in-out both; }
+@keyframes envelope-controls-fade { to { opacity: 0; } }
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: var(--seal-y);
+  width: clamp(112px, 44vw, 182px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: url("engraved-wax-seal.png") center / contain no-repeat;
+  filter: drop-shadow(1px 7px 7px #60442e70);
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+.seal-monogram {
+  display: flex;
+  align-items: center;
+  font: 400 clamp(2.65rem, 14vw, 4rem) / .9 "Seal Calligraphy", var(--serif);
+  color: #e1cdb0;
+  -webkit-text-stroke: .45px #d6bea0;
+  text-shadow: -.45px -.65px .55px #fff0d2bd, .55px .85px .6px #947456ad;
+  transform: translate(.015em, .015em);
+}
+.seal-monogram span:first-child { transform: translateY(-.10em); }
+.seal-monogram span:last-child { transform: translateY(.15em); }
+.seal-monogram small { margin-inline: -.15em -.12em; font-size: .49em; }
+
+.envelope-caption {
+  position: absolute;
+  inset-inline: 15px;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 14px));
+  color: #4e3727b8;
+  font: 600 clamp(.88rem, 2vw, 1rem) / 1.5 var(--sans);
+  letter-spacing: .13em;
+  text-shadow: 0 1px 7px #fff0db;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  #envelope-intro {
+    --envelope-paper: url("embossed-envelope-landscape.jpg");
+    --flap-edge: 31%;
+    --flap-point: 71%;
+    --seal-y: 65%;
+  }
+  .envelope-seal { width: clamp(112px, 24vh, 185px); }
+  .seal-monogram { font-size: clamp(2.65rem, 8.5vh, 4rem); }
+}
