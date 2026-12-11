@@ -20,7 +20,6 @@ html:has(#envelope-intro[open]) { overflow: hidden; }
   font-size: .85rem;
   white-space: nowrap;
 }
-.envelope-return span { font-size: 1.15rem; }
 .envelope-return:hover { background: #e9d5c3; }
 @media(max-width:690px) {
   .top { gap: 8px; }
